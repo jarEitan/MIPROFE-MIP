@@ -484,6 +484,7 @@ function inicializarMiAgenda() {
 
     inicializarListaDeDias();
     document.getElementById("botonGuardarAgenda").addEventListener("click", guardarMiAgenda);
+    document.getElementById("botonExportarHorarios").addEventListener("click", exportarHorarios);
     document.getElementById("formularioBloquearDia").addEventListener("submit", bloquearUnDia);
     document.getElementById("botonImportarFeriados").addEventListener("click", () => abrirDialogo("dialogoImportarFeriados"));
     document.getElementById("botonOcultarFeriados").addEventListener("click", () => {
@@ -502,3 +503,33 @@ function inicializarMiAgenda() {
 }
 
 document.addEventListener("DOMContentLoaded", inicializarMiAgenda);
+
+function exportarHorarios() {
+    const agenda = document.getElementById("miAgenda");
+    const dias = leerDiasDeLaPantalla();
+    const nombreProfesor = agenda.dataset.nombreProfesor;
+    const lineas = [`Horarios de ${nombreProfesor}`];
+
+    dias.forEach((dia, indice) => {
+        if (!dia.activo || dia.franjas.length === 0) {
+            lineas.push(`${nombresDeDiasDeAgenda[indice]}: sin clases`);
+        } else {
+            const horarios = dia.franjas.map(franja => `${franja.desde} a ${franja.hasta}`).join(", ");
+            lineas.push(`${nombresDeDiasDeAgenda[indice]}: ${horarios}`);
+        }
+    });
+
+    lineas.push("Días bloqueados:");
+    const fechasBloqueadas = [...diasBloqueadosActuales].sort();
+    if (fechasBloqueadas.length === 0) {
+        lineas.push("Ninguno");
+    } else {
+        fechasBloqueadas.forEach(fecha => lineas.push(textoDiaLargo(leerFechaLocal(fecha))));
+    }
+
+    navigator.clipboard.writeText(lineas.join("\n"))
+        .then(() => mostrarSnackbar("Horarios copiados exitosamente.", "exito"))
+        .catch(() => {
+            window.prompt("Copiá tus horarios:", lineas.join("\n"));
+        });
+}
