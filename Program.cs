@@ -13,6 +13,7 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession();
 builder.Services.AddHttpClient<IGroqModerationService, GroqModerationService>();
+builder.Services.AddHttpClient<IGroqChatService, GroqChatService>();
 
 var app = builder.Build();
 

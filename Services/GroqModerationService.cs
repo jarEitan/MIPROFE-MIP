@@ -97,7 +97,7 @@ namespace MIP_MIPROFESOR.Services
             if (_apiKey == "")
                 throw new InvalidOperationException("Falta configurar Groq:ApiKey manualmente en appsettings.json.");
 
-            _model = configuration["Groq:Model"]?.Trim() ?? "openai/gpt-oss-safeguard-20b";
+            _model = configuration["Groq:Model"]?.Trim() ?? "openai/gpt-oss-20b";
             _endpoint = configuration["Groq:Endpoint"]?.Trim() ?? "https://api.groq.com/openai/v1/chat/completions";
         }
 

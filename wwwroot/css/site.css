@@ -4635,13 +4635,6 @@ tr.resaltada td {
     box-shadow: inset 0 0 0 .25rem var(--colorCoral), var(--sombraAvatar);
 }
 
-/* Centrada como el resto de la tarjeta (.card > .badge la manda a la izquierda) */
-.equipo .badge {
-    align-self: center;
-    margin-bottom: .25rem;
-}
-
-
 /* ---------- 3.16 Perfil (propio y de otros usuarios) ---------- */
 .perfil {
     position: relative;
@@ -5165,6 +5158,10 @@ tr.resaltada td {
     color: var(--colorCoral);
 }
 
+.perfil .estrellas .bi-star-fill {
+    color: var(--colorCoral);
+}
+
 /* Con el tacho, estrellas y tacho no se separan: el nombre es el que hace salto de línea */
 .perfil .resena header:has(.borrarResena) {
     flex-wrap: nowrap;
@@ -5213,6 +5210,7 @@ tr.resaltada td {
 .perfil .datosPerfil .etiquetas {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: .4rem;
 }
 
@@ -5904,4 +5902,164 @@ tr.resaltada td {
     gap: .25rem;
     flex: 1 1 12rem;
     min-width: 0;
+}
+
+/* ---------- Chat flotante con MIP Assistant ---------- */
+.chatIa {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1060;
+}
+
+.chatIa .botonAbrirChatIa {
+    display: grid;
+    width: 3.5rem;
+    height: 3.5rem;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--colorCoral);
+    color: var(--colorTinta);
+    box-shadow: var(--sombraCoral);
+}
+
+.chatIa .botonAbrirChatIa i {
+    font-size: 1.35rem;
+}
+
+.chatIa .panelChatIa {
+    position: absolute;
+    right: 0;
+    bottom: 4.25rem;
+    width: min(23rem, calc(100vw - 2rem));
+    height: min(31rem, calc(100vh - 8rem));
+    overflow: hidden;
+    border: 1px solid var(--colorBorde);
+    border-radius: var(--radioGrande);
+    background-color: var(--colorSuperficie);
+    box-shadow: var(--sombraFlotante);
+}
+
+.chatIa .encabezadoChatIa {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 4.25rem;
+    padding: .75rem 1rem;
+    background-color: var(--colorTinta);
+    color: #FFFFFF;
+}
+
+.chatIa .encabezadoChatIa div {
+    display: flex;
+    flex-direction: column;
+}
+
+.chatIa .encabezadoChatIa strong {
+    font-family: var(--fuenteMarca);
+}
+
+.chatIa .encabezadoChatIa span {
+    color: #D1D5DB;
+    font-size: .75rem;
+}
+
+.chatIa .encabezadoChatIa .btn-close {
+    opacity: 1;
+    filter: brightness(0) invert(1);
+}
+
+.chatIa .mensajesChatIa {
+    height: calc(100% - 8.25rem);
+    overflow-y: auto;
+    padding: 1rem;
+    background: var(--fondoLavado);
+}
+
+.chatIa .burbujaChatIa {
+    max-width: 82%;
+    margin-bottom: .65rem;
+    padding: .65rem .8rem;
+    border-radius: var(--radioMedio);
+    font-size: .875rem;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.chatIa .burbujaChatIa.usuario {
+    margin-left: auto;
+    background-color: var(--colorCoralSuave);
+    color: var(--colorTexto);
+}
+
+.chatIa .burbujaChatIa.ia {
+    background-color: var(--colorSuperficie);
+    color: var(--colorTexto);
+    box-shadow: var(--sombraSuave);
+}
+
+.chatIa .burbujaChatIa.cargando {
+    color: var(--colorTextoSuave);
+}
+
+.chatIa .formularioChatIa {
+    display: flex;
+    align-items: flex-end;
+    gap: .5rem;
+    height: 4rem;
+    padding: .65rem;
+    border-top: 1px solid var(--colorBorde);
+    background-color: var(--colorSuperficie);
+}
+
+.chatIa .formularioChatIa textarea {
+    flex: 1;
+    max-height: 120px;
+    resize: none;
+    border: 1px solid var(--colorBorde);
+    border-radius: var(--radioMedio);
+    padding: .55rem .75rem;
+    outline: none;
+}
+
+.chatIa .formularioChatIa textarea:focus {
+    border-color: var(--colorCelesteOscuro);
+    box-shadow: var(--anilloFoco);
+}
+
+.chatIa .botonEnviarChatIa {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    place-items: center;
+    border: 0;
+    border-radius: 999px;
+    background-color: var(--colorTinta);
+    color: #FFFFFF;
+}
+
+.chatIa .botonEnviarChatIa:disabled {
+    opacity: .55;
+}
+
+@media (hover: hover) {
+    .chatIa .botonAbrirChatIa:hover {
+        background-color: var(--colorMagenta);
+        color: #FFFFFF;
+    }
+}
+
+@media (max-width: 480px) {
+    .chatIa {
+        right: .75rem;
+        bottom: .75rem;
+    }
+
+    .chatIa .panelChatIa {
+        right: -.25rem;
+        width: calc(100vw - 1.5rem);
+        height: min(32rem, calc(100vh - 6.5rem));
+    }
 }

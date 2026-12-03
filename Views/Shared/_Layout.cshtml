@@ -260,10 +260,41 @@
         </div>
     </footer>
 
+    <section class="chatIa" id="chatIa" aria-label="Asistente de MiProfesor">
+        <button type="button" class="botonAbrirChatIa" id="botonAbrirChatIa" aria-label="Abrir asistente de IA" aria-expanded="false" aria-controls="panelChatIa">
+            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>
+        </button>
+
+        <div class="panelChatIa" id="panelChatIa" hidden>
+            <div class="encabezadoChatIa">
+                <div>
+                    <strong>MIP Assistant</strong>
+                    <span>Asistente con IA</span>
+                </div>
+                <button type="button" class="btn-close" id="botonCerrarChatIa" aria-label="Cerrar chat"></button>
+            </div>
+
+            <div class="mensajesChatIa" id="mensajesChatIa" role="log" aria-live="polite">
+                <div class="burbujaChatIa ia">
+                    ¡Hola! Soy MIP Assistant. ¿En qué te puedo ayudar?
+                </div>
+            </div>
+
+            <form class="formularioChatIa" id="formularioChatIa" novalidate>
+                @Html.AntiForgeryToken()
+                <textarea id="campoMensajeChatIa" rows="1" maxlength="1000" placeholder="Escribí tu consulta..." aria-label="Mensaje para el asistente"></textarea>
+                <button type="submit" class="botonEnviarChatIa" id="botonEnviarChatIa" aria-label="Enviar mensaje">
+                    <i class="bi bi-send-fill" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+    </section>
+
     <div class="snackbar" id="snackbar" role="status" aria-live="polite" hidden></div>
 
     <script type="module" src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/iaChat.js" asp-append-version="true"></script>
     <script src="~/js/clases.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
